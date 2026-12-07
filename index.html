@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidi Daoud · PHM — Maintenance 4.0 des éoliennes AE-61</title>
+<meta name="description" content="Projet commun FMDS (ENSIT 3GE) : stratégie de maintenance du multiplicateur des éoliennes AE-61 de Sidi Daoud, validée sur batteries Li-ion, éolienne et machines industrielles.">
+<meta property="og:title" content="Sidi Daoud · PHM — Maintenance 4.0 des éoliennes AE-61">
+<meta property="og:description" content="Fiabilité, pronostic du RUL et décision de maintenance : trois projets FMDS réunis.">
+<meta name="theme-color" content="#050b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23050b14'/%3E%3Cpath d='M20 15 L18.6 33 H21.4 Z' fill='%232dd4bf'/%3E%3Cpath d='M20 14 L20 4.5 L21.6 13 Z M20 14 L28.5 18.6 L20.7 15.6 Z M20 14 L11.6 18.8 L19 15.2 Z' fill='%23eaf2fb'/%3E%3C/svg%3E">
+<style>
+html, body { margin: 0; background: #050b14; }
+
+
+.sd {
+  --bg: #f7f2ea; --paper: #fffdf9; --line: #e6ddcf; --line2: #d6cab7;
+  --fg: #1b2433; --soft: #3d4757; --muted: #6b7280; --dim: #9aa0aa;
+  --terra: #d9572b; --terra2: #b3401b; --sea: #1f6f8b; --olive: #5c6e3a; --saffron: #e3a21a; --plum: #7b4fa0;
+  --serif: "Fraunces", "Playfair Display", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  position: relative; overflow: hidden; color: var(--fg); line-height: 1.55;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(1000px 520px at 92% -12%, rgba(227,162,26,.22), transparent 60%),
+    radial-gradient(900px 600px at -10% 20%, rgba(31,111,139,.10), transparent 60%),
+    radial-gradient(1200px 700px at 50% 115%, rgba(217,87,43,.10), transparent 60%),
+    var(--bg);
+  padding: clamp(14px, 3.5vw, 48px);
+}
+.sd > * { position: relative; }
+.sd * { box-sizing: border-box; }
+.sd-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: clamp(26px, 4vw, 48px); }
+.sd-brand { display: flex; align-items: center; gap: 12px; }
+.sd-brand svg { width: 42px; height: 42px; }
+.sd-brand b { display: block; font-family: var(--serif); font-size: 19px; letter-spacing: .01em; font-weight: 700; }
+.sd-brand small { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.sd-nav { display: flex; flex-wrap: wrap; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: 0 1px 2px rgba(60,40,20,.06); }
+.sd-nav a { color: var(--soft); text-decoration: none; font-size: 13px; font-weight: 500; padding: 7px 12px; border-radius: 8px; transition: background .2s, color .2s; }
+.sd-nav a:hover { background: #fbe7dc; color: var(--terra2); }
+.sd-eyebrow { font-family: var(--mono); color: var(--terra); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 14px; }
+.sd-h1 { font-family: var(--serif); font-size: clamp(34px, 6vw, 70px); line-height: 1.04; font-weight: 700; letter-spacing: -.02em; margin: 0 0 18px; max-width: 1100px; }
+.sd-h1 span { font-style: italic; color: var(--terra); }
+.sd-lead { color: var(--soft); font-size: clamp(15px, 1.5vw, 18px); max-width: 860px; margin: 0 0 16px; }
+.sd-finding { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: baseline; padding: 12px 18px; border-radius: 12px; border-left: 4px solid var(--terra); background: var(--paper); box-shadow: 0 6px 20px -10px rgba(120,60,20,.25); color: var(--fg); font-size: 15px; margin: 0 0 24px; }
+.sd-finding b { font-family: var(--mono); color: var(--terra2); font-size: 19px; }
+.sd-scene { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line2); box-shadow: 0 30px 60px -30px rgba(90,50,20,.35); background: #f6dfc8; }
+.sd-scene .sd-canvas { min-height: 380px; position: relative; }
+.sd-hud { position: absolute; left: 14px; top: 14px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.sd-hud .sd-legend { background: rgba(255,253,249,.86); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 0; }
+.sd-hint { font-family: var(--mono); font-size: 11px; color: var(--soft); background: rgba(255,253,249,.86); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; align-self: flex-start; }
+.sd-ctrls { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; pointer-events: none; }
+.sd-ctrls > * { pointer-events: auto; }
+.sd-btn { font: 600 13px/1 var(--mono); color: var(--fg); background: rgba(255,253,249,.92); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 11px; cursor: pointer; }
+.sd-btn:hover { border-color: var(--terra); color: var(--terra2); }
+.sd-wind { display: flex; align-items: center; gap: 8px; font: 12px var(--mono); color: var(--soft); background: rgba(255,253,249,.92); border: 1px solid var(--line2); border-radius: 8px; padding: 5px 10px; }
+.sd-wind input { accent-color: var(--terra); width: 110px; }
+.sd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 10px; }
+.sd-kpi { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--paper); box-shadow: 0 1px 2px rgba(60,40,20,.05); border-top: 3px solid var(--terra); }
+.sd-kpi:nth-child(2) { border-top-color: var(--sea); } .sd-kpi:nth-child(3) { border-top-color: var(--olive); } .sd-kpi:nth-child(4) { border-top-color: var(--saffron); }
+.sd-kpi .v { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 40px); font-weight: 700; color: var(--fg); line-height: 1.1; }
+.sd-kpi .l { color: var(--muted); font-size: 12.5px; }
+.sd-note-sim { font-size: 12.5px; color: #7a5a1c; background: #fbf0d9; border-radius: 8px; padding: 8px 12px; margin: 8px 0 0; }
+.sd-sec { margin-top: clamp(52px, 7vw, 88px); scroll-margin-top: 12px; }
+.sd-sechead { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; align-items: end; margin-bottom: 22px; border-bottom: 1px solid var(--line2); padding-bottom: 14px; }
+.sd-num { grid-row: span 2; font: italic 700 clamp(44px, 6vw, 72px)/0.9 var(--serif); color: var(--terra); }
+.sd-sechead h2 { font-family: var(--serif); font-size: clamp(24px, 3vw, 36px); font-weight: 700; letter-spacing: -.01em; margin: 0; }
+.sd-sechead p { color: var(--muted); font-size: 14px; margin: 0; max-width: 780px; }
+.sd-card { position: relative; border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 2vw, 22px); background: var(--paper); box-shadow: 0 1px 2px rgba(60,40,20,.05), 0 12px 30px -24px rgba(60,40,20,.35); }
+.sd-card h3 { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+.sd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.sd-note { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
+.sd-chart { position: relative; min-height: 280px; width: 100%; }
+.sd-chart svg { display: block; overflow: visible; }
+.sd-chart .axis text { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.sd-chart .axis path, .sd-chart .axis line { stroke: #c9bfae; }
+.sd-chart .grid line { stroke: #eee6d9; }
+.sd-tip { position: absolute; pointer-events: none; background: #1b2433; border-radius: 10px; padding: 9px 11px; font-size: 12px; color: #f7f2ea; box-shadow: 0 12px 30px rgba(27,36,51,.3); white-space: nowrap; z-index: 5; }
+.sd-tip .t { color: #f3b18f; font-family: var(--mono); margin-bottom: 4px; }
+.sd-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--soft); margin: 0 0 10px; }
+.sd-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sd-legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.sd-legend i.dot { width: 10px; height: 10px; border-radius: 50%; }
+.sd-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 12px 0; }
+.sd-detail div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fbf7f0; }
+.sd-detail .v { font: 700 24px var(--serif); color: var(--fg); }
+.sd-detail .l { color: var(--muted); font-size: 12px; }
+.sd-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font: 700 11px var(--mono); color: #fff; letter-spacing: .04em; vertical-align: middle; }
+.sd-action { border-left: 3px solid var(--sea); background: #eef5f7; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; color: var(--soft); }
+.sd-rank { display: grid; gap: 4px; }
+.sd-rank button { display: grid; grid-template-columns: 70px 1fr 56px; gap: 10px; align-items: center; background: none; border: 0; padding: 5px 4px; color: var(--soft); font: 12px var(--mono); cursor: pointer; text-align: left; border-radius: 6px; }
+.sd-rank button:hover, .sd-rank button.sel { background: #fbe7dc; color: var(--fg); }
+.sd-rank .tr { height: 8px; border-radius: 4px; background: #efe8dc; overflow: hidden; }
+.sd-rank .fi { height: 100%; border-radius: 4px; }
+.sd-tablewrap { overflow-x: auto; }
+.sd table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.sd th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: .02em; padding: 8px 10px; border-bottom: 2px solid var(--fg); white-space: nowrap; }
+.sd td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sd td.num, .sd th.num { text-align: right; font-family: var(--mono); }
+.sd tr:last-child td { border-bottom: 0; }
+.sd-bars { display: grid; gap: 20px; }
+.sd-bar-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
+.sd-bar-track { background: #efe8dc; border-radius: 6px; height: 14px; position: relative; overflow: hidden; }
+.sd-bar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 6px; }
+.sd-gain { font: 700 13px var(--mono); color: var(--olive); }
+.sd-matrix { display: grid; grid-template-columns: minmax(100px, .8fr) repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12.5px; }
+.sd-matrix .h { color: var(--muted); font-weight: 600; padding: 6px 4px; }
+.sd-mcell { border-radius: 12px; padding: 10px; border: 1px dashed var(--line2); min-height: 78px; background: #fbf7f0; }
+.sd-mcell.done { border: 1px solid #c3d9c0; background: #eef5ec; }
+.sd-mcell b { display: block; font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.sd-mcell.done b { color: var(--olive); }
+.sd-mcell.todo b { color: var(--dim); }
+.sd-mcell span { color: var(--soft); }
+.sd-ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; margin-bottom: 12px; }
+.sd-ctl label { font-size: 13px; color: var(--soft); }
+.sd-ctl output { font: 700 30px var(--serif); color: var(--terra); }
+.sd-range { grid-column: 1 / -1; width: 100%; accent-color: var(--terra); }
+.sd-select { font: 13px inherit; color: var(--fg); background: var(--paper); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 10px; }
+.sd-readout { font-size: 14px; color: var(--soft); margin: 4px 0 8px; }
+.sd-readout b { font-family: var(--mono); color: var(--terra2); font-size: 17px; }
+.sd-amdec-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 40px; gap: 10px; align-items: center; font-size: 12.5px; margin-bottom: 9px; }
+.sd-amdec-row small { color: var(--muted); display: block; }
+.sd-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.sd-rule { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: var(--paper); }
+.sd-rule .k { font: italic 700 26px var(--serif); color: var(--terra); }
+.sd-rule h4 { margin: 2px 0 6px; font-size: 16px; }
+.sd-rule p { color: var(--soft); font-size: 13.5px; margin: 0; }
+.sd-rule b { font-family: var(--mono); color: var(--terra2); }
+.sd-projs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.sd-proj { position: relative; display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--paper); box-shadow: 0 12px 30px -24px rgba(60,40,20,.4); overflow: hidden; }
+.sd-proj::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--acc); }
+.sd-proj .tag { font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.sd-proj h3 { font-family: var(--serif); font-size: 20px; line-height: 1.22; margin: 0; }
+.sd-proj .sub { color: var(--muted); font-size: 13px; margin: 0; font-style: italic; }
+.sd-proj p { color: var(--soft); font-size: 13.5px; margin: 0; }
+.sd-proj .role { border-left: 3px solid var(--acc); background: #f8f3ea; border-radius: 6px; padding: 8px 10px; font-size: 12.5px; color: var(--soft); }
+.sd-proj .role b { color: var(--acc); }
+.sd-proj .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.sd-proj .stat { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fbf7f0; }
+.sd-proj .stat .v { font: 700 20px var(--serif); color: var(--fg); }
+.sd-proj .stat .l { font-size: 11px; color: var(--muted); }
+.sd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sd-chips span { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: #f1ebe0; color: var(--soft); }
+.sd-foot { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line2); color: var(--muted); font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) { .sd-kpi, .sd-proj, .sd-rule { transition: transform .25s ease, box-shadow .25s; } .sd-kpi:hover, .sd-proj:hover, .sd-rule:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -24px rgba(90,50,20,.45); } }
+@media print { .sd { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .sd-nav, .sd-ctrls { display: none; } }
+
+</style>
+</head>
+<body>
+<div id="dash-root">
+<div class="sd" id="top">
+  <div class="sd-top">
+    <div class="sd-brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="sdg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e3a21a"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="#1b2433"/><circle cx="29" cy="11" r="4" fill="url(#sdg)"/><path d="M20 15 L18.6 33 H21.4 Z" fill="url(#sdg)"/><circle cx="20" cy="14" r="1.8" fill="#fff"/><path d="M20 14 L20 4.5 L21.6 13 Z M20 14 L28.5 18.6 L20.7 15.6 Z M20 14 L11.6 18.8 L19 15.2 Z" fill="#eaf2fb"/></svg>
+      <div><b>Sidi Daoud · PHM</b><small>ENSIT · 3GE · SdF &amp; maintenance</small></div>
+    </div>
+    <nav class="sd-nav">
+      <a href="#parc">Parc 3D</a><a href="#projets">Projets</a><a href="#fiabilite">Fiabilité</a><a href="#pronostic">Pronostic</a><a href="#decision">Décision</a><a href="#securite">Sécurité</a><a href="#strategie">Stratégie</a>
+    </nav>
+  </div>
+
+  <header id="hero">
+    <p class="sd-eyebrow">Projet commun · trois systèmes, une stratégie</p>
+    <h1 class="sd-h1">Du pronostic à la décision : <span>la maintenance 4.0</span> des éoliennes de Sidi Daoud</h1>
+    <p class="sd-lead">Stratégie de maintenance du multiplicateur des AE-61, éprouvée sur trois systèmes : batteries Li-ion, multiplicateur d'éolienne et machines industrielles.</p>
+    <p class="sd-finding"><b data-draw="val" data-source="synthese_parc" data-field="a_planifier" data-row="0" data-fmt="int">—</b> multiplicateurs sur <b data-draw="val" data-source="contexte" data-field="valeur" data-where="cle=n_ae61" data-fmt="int">—</b> dépassent 10 % de risque de panne dans les 6 prochains mois : leur remplacement est à planifier.</p>
+  </header>
+
+  <section id="parc" class="sd-scene">
+    <div class="sd-canvas" data-draw="parc3d" data-source="parc_niveaux turbine_sel"></div>
+    <div class="sd-hud">
+      <div class="sd-legend" data-draw="legende-niveaux"></div>
+      <span class="sd-hint">Glisse pour tourner · survole · clique une éolienne</span>
+    </div>
+    <div class="sd-ctrls">
+      <label class="sd-wind">Vent <input id="p3d-vent" type="range" min="0" max="3" step="0.1" value="1" aria-label="Vitesse de rotation des pales"></label>
+      <button class="sd-btn" type="button" id="p3d-auto" aria-label="Activer ou arrêter la rotation automatique">⟳ Auto</button>
+      <button class="sd-btn" type="button" id="p3d-moins" aria-label="Dézoomer">−</button>
+      <button class="sd-btn" type="button" id="p3d-plus" aria-label="Zoomer">+</button>
+      <button class="sd-btn" type="button" id="p3d-reset" aria-label="Recentrer la vue">Recentrer</button>
+    </div>
+  </section>
+
+  <div class="sd-kpis" id="kpis">
+    <div class="sd-kpi"><div class="v" data-draw="val" data-source="contexte" data-field="valeur" data-where="cle=n_ae61" data-fmt="int">—</div><div class="l">éoliennes MADE AE-61 · 1,32 MW</div></div>
+    <div class="sd-kpi"><div class="v" data-draw="val" data-source="systemes" data-field="beta" data-where="id=eol" data-fmt="dec2">—</div><div class="l">β du multiplicateur : usure nette</div></div>
+    <div class="sd-kpi"><div class="v">÷<span data-draw="val" data-source="gain_politiques" data-field="facteur" data-where="cle=eol-pred" data-fmt="dec1">—</span></div><div class="l">coût de maintenance avec la politique prédictive</div></div>
+    <div class="sd-kpi"><div class="v"><span data-draw="val" data-source="avancement" data-field="faites" data-row="0" data-fmt="int">—</span>/<span data-draw="val" data-source="avancement" data-field="total" data-row="0" data-fmt="int">—</span></div><div class="l">expériences méthode × système réalisées</div></div>
+  </div>
+  <p class="sd-note-sim">Vue schématique : la disposition des éoliennes et l'âge de leurs multiplicateurs sont simulés à partir de la loi de vie du rapport éolien. Ce ne sont pas des données de la STEG.</p>
+
+  <section class="sd-sec" id="projets">
+    <div class="sd-sechead"><div class="sd-num">00</div><h2>Les trois projets réunis</h2><p>Trois études FMDS menées séparément, sur trois systèmes différents. Chacune apporte une méthode de pronostic et un banc d'essai ; ensemble, elles justifient la stratégie proposée pour les AE-61.</p></div>
+    <div class="sd-projs">
+      <article class="sd-proj" id="projet-batteries" style="--acc:#7b4fa0">
+        <span class="tag">Projet 1 · Composant</span>
+        <h3>Analyse FMDS et prédiction du RUL de batteries lithium-ion</h3>
+        <p class="sub">Fiabilité de Weibull, estimation de l'incertitude et âge optimal de remplacement</p>
+        <p>Des cellules Li-ion réelles sont cyclées jusqu'à leur fin de vie, fixée à 80 % de la capacité nominale. La capacité déchargée sert d'indicateur de santé (SOH). L'étude estime la fiabilité (Kaplan-Meier, Weibull, lognormale), puis prédit la durée de vie de chaque cellule à partir de ses premiers cycles, avec un intervalle à 90 %. Elle termine par l'âge de remplacement optimal, plafonné par une règle de sécurité (B5).</p>
+        <div class="role">Rôle dans le projet commun : <b>méthode M1</b>, régression sur un indicateur de santé.</div>
+        <div class="sd-chips"><span>MATLAB</span><span>Weibull</span><span>Lognormale</span><span>Leave-one-out</span><span>AMDEC</span></div>
+        <div class="stats">
+          <div class="stat"><div class="v" data-draw="val" data-source="systemes" data-field="n_unites" data-where="id=bat" data-fmt="int">—</div><div class="l">cellules réelles</div></div>
+          <div class="stat"><div class="v" data-draw="val" data-source="systemes" data-field="beta" data-where="id=bat" data-fmt="dec2">—</div><div class="l">β (usure)</div></div>
+          <div class="stat"><div class="v">−<span data-draw="val" data-source="pronostic" data-field="gain_pct" data-where="id=bat" data-fmt="dec1">—</span> %</div><div class="l">d'erreur de RUL vs âge seul</div></div>
+        </div>
+      </article>
+      <article class="sd-proj" id="projet-eolienne" style="--acc:#1f6f8b">
+        <span class="tag">Projet 2 · Sous-système</span>
+        <h3>Analyse FMDS et prédiction du RUL de l'éolienne MADE AE-61</h3>
+        <p class="sub">Multiplicateur : fiabilité, pronostic multi-agents sur flotte simulée, âge optimal de remplacement</p>
+        <p>Une flotte d'AE-61 est simulée sur dix ans : un modèle de dommage cumulé piloté par le vent, et huit capteurs SCADA bruités (vibrations, températures, puissance). Le RUL du multiplicateur est prédit par XGBoost avec intervalles. Quatre agents (Isolation Forest, XGBoost, réseau de neurones, fusion par le coût) déclenchent des alertes graduées.</p>
+        <div class="role">Rôle dans le projet commun : <b>méthode M2</b> et <b>cas d'application</b> (la machine de Sidi Daoud).</div>
+        <div class="sd-chips"><span>Python</span><span>XGBoost</span><span>SHAP</span><span>Multi-agents</span><span>AMDEC</span></div>
+        <div class="stats">
+          <div class="stat"><div class="v" data-draw="val" data-source="systemes" data-field="n_unites" data-where="id=eol" data-fmt="int">—</div><div class="l">éoliennes simulées</div></div>
+          <div class="stat"><div class="v" data-draw="val" data-source="systemes" data-field="beta" data-where="id=eol" data-fmt="dec2">—</div><div class="l">β (usure)</div></div>
+          <div class="stat"><div class="v">−<span data-draw="val" data-source="pronostic" data-field="gain_pct" data-where="id=eol" data-fmt="dec1">—</span> %</div><div class="l">d'erreur de RUL vs âge seul</div></div>
+        </div>
+      </article>
+      <article class="sd-proj" id="projet-azure" style="--acc:#d9572b">
+        <span class="tag">Projet 3 · Flotte</span>
+        <h3>Estimation des indices FMDS et maintenance prédictive</h3>
+        <p class="sub">Dataset Microsoft Azure Predictive Maintenance</p>
+        <p>Une flotte de machines industrielles à quatre composants est suivie heure par heure pendant un an. Les durées de vie, à moitié censurées par les remplacements préventifs, sont reconstruites puis analysées : Weibull par composant, modèle de Cox (âge, modèle), risques concurrents d'Aalen-Johansen et disponibilité du système en série. Un classifieur annonce 24 h à l'avance quel composant va lâcher.</p>
+        <div class="role">Rôle dans le projet commun : <b>méthode M3</b>, alerte de panne à horizon court.</div>
+        <div class="sd-chips"><span>Python</span><span>lifelines</span><span>Cox</span><span>Aalen-Johansen</span><span>Gradient boosting</span></div>
+        <div class="stats">
+          <div class="stat"><div class="v" data-draw="val" data-source="systemes" data-field="beta" data-where="id=comp2" data-fmt="dec2">—</div><div class="l">β du comp2 (le plus fréquent)</div></div>
+          <div class="stat"><div class="v"><span data-draw="val" data-source="optimum" data-field="gain_pct" data-where="id=comp4" data-fmt="dec1">—</span> %</div><div class="l">gain du préventif, comp4</div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sd-sec" id="fiche">
+    <div class="sd-sechead"><div class="sd-num">01</div><h2>Le parc, machine par machine</h2><p>Classement des 27 multiplicateurs par risque de panne sous 180 jours, connaissant leur âge. Clique une ligne ou une éolienne de la scène pour ouvrir sa fiche.</p></div>
+    <div class="sd-grid">
+      <div class="sd-card" id="classement"><h3>Classement des risques</h3><div class="sd-rank" data-draw="classement" data-source="parc_niveaux"></div></div>
+      <div class="sd-card" id="fiche-turbine">
+        <h3>Fiche <span data-draw="val" data-source="turbine_sel" data-field="id" data-row="0" data-fmt="txt">—</span> <span data-draw="badge-sel"></span></h3>
+        <div class="sd-detail">
+          <div><div class="v" data-draw="val" data-source="turbine_sel" data-field="age_multiplicateur_j" data-row="0" data-fmt="int">—</div><div class="l">âge du multiplicateur (j)</div></div>
+          <div><div class="v" data-draw="val" data-source="turbine_sel" data-field="rul_median_j" data-row="0" data-fmt="int">—</div><div class="l">RUL médian (j)</div></div>
+          <div><div class="v"><span data-draw="val" data-source="turbine_sel" data-field="p_panne_180j" data-row="0" data-fmt="dec1">—</span>%</div><div class="l">risque sous 180 j</div></div>
+        </div>
+        <div class="sd-action" data-draw="action-sel">—</div>
+        <div class="sd-chart" data-draw="courbe-turbine" data-source="courbe_turbine" style="min-height:220px;margin-top:14px"></div>
+        <p class="sd-note">Probabilité que le multiplicateur survive, jour après jour, à partir d'aujourd'hui. Avec les capteurs SCADA, la méthode M2 affinerait cette courbe machine par machine.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sd-sec" id="fiabilite">
+    <div class="sd-sechead"><div class="sd-num">02</div><h2>Trois systèmes, la même usure</h2><p>Tous ont un taux de défaillance croissant (β &gt; 1). Pour les comparer malgré leurs unités (cycles, jours, heures), l'âge est rapporté à la vie caractéristique η.</p></div>
+    <div class="sd-grid">
+      <div class="sd-card" id="courbes-fiabilite"><h3>Fiabilité R(t) en fonction de t / η</h3><div class="sd-legend" data-draw="legende-systemes"></div><div class="sd-chart" data-draw="fiab" data-source="fiab_norm"></div><p class="sd-note">Plus β est grand, plus la chute est brutale autour de η : la date de panne devient prévisible.</p></div>
+      <div class="sd-card" id="table-fiabilite">
+        <h3>Indicateurs de fiabilité (Weibull)</h3>
+        <div class="sd-tablewrap"><table data-source="systemes" data-row-key="id">
+          <thead><tr><th data-field="systeme">Système</th><th data-field="unite">Unité</th><th class="num" data-field="n_pannes">Pannes</th><th class="num" data-field="n_censures">Censures</th><th class="num" data-field="beta">β</th><th class="num" data-field="eta">η</th><th class="num" data-field="mttf">MTTF</th><th class="num" data-field="b10">B10</th><th class="num" data-field="b5">B5</th><th data-field="meilleure_loi">Meilleure loi (AIC)</th></tr></thead>
+          <tbody data-draw="table-systemes"></tbody>
+        </table></div>
+        <p class="sd-note">Batteries : 40 cellules réelles. AE-61 : flotte simulée de 40 éoliennes. Azure : jeu d'essai du projet, à régénérer sur le vrai dataset Kaggle.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sd-sec" id="pronostic">
+    <div class="sd-sechead"><div class="sd-num">03</div><h2>Les capteurs battent l'âge seul</h2><p>Là où le RUL est prédit, l'état de santé mesuré réduit l'erreur. Les six expériences croisées restantes diront si chaque méthode tient hors de son système d'origine.</p></div>
+    <div class="sd-grid">
+      <div class="sd-card" id="capteurs-vs-age"><h3>Erreur du RUL : âge seul contre capteurs</h3><div class="sd-legend"><span><i style="background:#cfc6b8"></i>Âge seul (Weibull conditionnel)</span><span><i style="background:#1f6f8b"></i>Avec l'indicateur de santé</span></div><div class="sd-bars" data-draw="barres-pronostic" data-source="pronostic"></div><p class="sd-note">Azure (M3) ne prédit pas un RUL mais une alerte de panne à 24 h : rappel 0,92, précision 0,53 sur le jeu d'essai.</p></div>
+      <div class="sd-card" id="matrice"><h3>Matrice méthodes × systèmes</h3><div class="sd-matrix" data-draw="matrice" data-source="matrice"></div><p class="sd-note">Diagonale : résultats des trois rapports. Hors diagonale : chaque méthode appliquée aux deux autres systèmes, jugée sur les mêmes critères (coût de la décision, avance de l'alerte en fraction de vie, couverture des intervalles).</p></div>
+    </div>
+  </section>
+
+  <section class="sd-sec" id="decision">
+    <div class="sd-sechead"><div class="sd-num">04</div><h2>Quand remplacer ?</h2><p>Coût moyen C(T) = [Cp·R(T) + Cc·F(T)] / ∫R, rapporté au coût du tout-correctif. Règle le rapport Cc/Cp : l'âge optimal T* et le gain se recalculent en direct, en 2D comme en 3D.</p></div>
+    <div class="sd-grid">
+      <div class="sd-card" id="courbes-cout">
+        <div class="sd-ctl"><label for="r-slider">Rapport de coûts Cc / Cp<br><small style="color:var(--muted)">panne subie / remplacement planifié</small></label><output data-draw="r-val">—</output><input id="r-slider" class="sd-range" type="range" min="2" max="20" step="1" aria-label="Rapport de coûts Cc sur Cp"></div>
+        <div class="sd-legend" data-draw="legende-systemes"></div>
+        <div class="sd-chart" data-draw="cout" data-source="cout_rel optimum"></div>
+        <p class="sd-note">Sous 1, le préventif coûte moins que le tout-correctif. Les points marquent T*.</p>
+      </div>
+      <div class="sd-card" id="surface">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="margin:0">Surface de coût 3D</h3><select class="sd-select" data-draw="sys-select" data-source="systemes" aria-label="Système affiché"></select></div>
+        <p class="sd-readout" data-draw="readout-opt" data-source="trajectoire_opt">—</p>
+        <div class="sd-chart" data-draw="surface3d" data-source="surface_cout trajectoire_opt" style="min-height:340px"></div>
+        <p class="sd-note">Glisse pour tourner. La ligne sombre suit l'âge optimal quand le rapport de coûts augmente ; le point marque le réglage actuel.</p>
+      </div>
+    </div>
+    <div class="sd-grid" style="margin-top:16px">
+      <div class="sd-card" id="table-optimum">
+        <h3>T* et gain par système</h3>
+        <div class="sd-tablewrap"><table data-source="optimum" data-row-key="id">
+          <thead><tr><th data-field="systeme">Système</th><th class="num" data-field="t_opt">T*</th><th data-field="unite">Unité</th><th class="num" data-field="x_opt">T* / η</th><th class="num" data-field="gain_pct">Gain vs correctif (%)</th></tr></thead>
+          <tbody data-draw="table-optimum"></tbody>
+        </table></div>
+      </div>
+      <div class="sd-card" id="table-politiques">
+        <h3>Politiques comparées (rapports)</h3>
+        <div class="sd-tablewrap"><table data-source="politiques" data-row-key="cle">
+          <thead><tr><th data-field="systeme">Système</th><th data-field="politique">Politique</th><th class="num" data-field="cout">Coût / 1000 j</th><th class="num" data-field="disponibilite">Disponibilité (%)</th></tr></thead>
+          <tbody data-draw="table-politiques"></tbody>
+        </table></div>
+        <p class="sd-note">Disponibilités calculées avec des durées de réparation supposées.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sd-sec" id="securite">
+    <div class="sd-sechead"><div class="sd-num">05</div><h2>Les modes de panne critiques</h2><p>AMDEC des deux rapports, chaque barre rapportée au maximum de son échelle : C = F×G×N sur 80 pour l'éolienne, RPN = G×O×D sur 1000 pour les batteries.</p></div>
+    <div class="sd-grid">
+      <div class="sd-card" id="amdec-eol"><h3>AE-61 : criticité avant / après surveillance</h3><div data-draw="amdec" data-sys="Multiplicateur AE-61" data-source="amdec"></div><p class="sd-note">Trait fin : criticité après action. La surveillance vibratoire baisse surtout la non-détection N.</p></div>
+      <div class="sd-card" id="amdec-bat"><h3>Batteries Li-ion : RPN</h3><div data-draw="amdec" data-sys="Batteries Li-ion" data-source="amdec"></div><p class="sd-note">Le plaquage de lithium est le plus critique ; l'emballement thermique, le plus grave.</p></div>
+    </div>
+  </section>
+
+  <section class="sd-sec" id="strategie">
+    <div class="sd-sechead"><div class="sd-num">06</div><h2>Quatre règles pour les AE-61</h2><p>La FMDS fixe un plafond d'âge ; l'IA déclenche l'intervention plus tôt quand l'état se dégrade.</p></div>
+    <div class="sd-rules">
+      <div class="sd-rule"><div class="k">01</div><h4>Suivi conditionnel</h4><p>Vibrations (RMS, kurtosis) et températures, alertes graduées du système d'agents : avance médiane de 96 jours dans le rapport éolien.</p></div>
+      <div class="sd-rule"><div class="k">02</div><h4>Plafond d'âge</h4><p>Sans suivi fiable, remplacer le multiplicateur au plus tard au B5 : <b data-draw="val" data-source="systemes" data-field="b5" data-where="id=eol" data-fmt="int">—</b> jours.</p></div>
+      <div class="sd-rule"><div class="k">03</div><h4>Fenêtre de vent faible</h4><p>Programmer les remplacements aux mois de vent faible et grouper les interventions quand la grue est sur site.</p></div>
+      <div class="sd-rule"><div class="k">04</div><h4>Détectabilité</h4><p>Instrumenter d'abord les modes critiques de l'AMDEC (dentures, roulements) pour baisser leur non-détection.</p></div>
+    </div>
+  </section>
+
+  <footer class="sd-foot">Sources : rapports FMDS ENSIT 3GE (batteries Li-ion, éolienne AE-61, Azure PdM) ; parc de Sidi Daoud : thewindpower.net et La Presse (29/09/2026). Parc et disposition simulés : script donnees.py du projet.</footer>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>window.__DATA__ = {"systemes": [{"id": "bat", "systeme": "Batteries Li-ion", "role": "Banc d'essai — méthode M1", "unite": "cycles", "donnees": "Réelles (MathWorks, Severson et al.)", "n_unites": "40", "n_pannes": "40", "n_censures": "0", "beta": "3.349", "beta_bas": "2.701", "beta_haut": "4.151", "eta": "1144.7", "mttf": "1027.6", "b10": "584.6", "b5": "471.5", "meilleure_loi": "Lognormale", "source": "Rapport batteries Li-ion, tableaux 3, 5 et 15"}, {"id": "eol", "systeme": "Multiplicateur AE-61", "role": "Cas d'application — méthode M2", "unite": "jours", "donnees": "Simulées (flotte de 40 AE-61)", "n_unites": "40", "n_pannes": "33", "n_censures": "7", "beta": "3.95", "beta_bas": "3.26", "beta_haut": "5.03", "eta": "3133", "mttf": "2838", "b10": "1774", "b5": "1478", "meilleure_loi": "Lognormale (Weibull à 2,9 pts d'AIC)", "source": "Rapport éolienne AE-61, tableaux 5, 6 et 20"}, {"id": "comp1", "systeme": "Machine Azure — comp1", "role": "Banc d'essai — méthode M3", "unite": "heures", "donnees": "Synthétiques (Azure PdM, jeu d'essai)", "n_unites": "413", "n_pannes": "218", "n_censures": "195", "beta": "1.896", "beta_bas": "1.709", "beta_haut": "2.083", "eta": "4169", "mttf": "3700", "b10": "1272", "b5": "870", "meilleure_loi": "Weibull", "source": "Rapport Azure PdM, section 6 (B5 recalculé depuis β et η)"}, {"id": "comp2", "systeme": "Machine Azure — comp2", "role": "Banc d'essai — méthode M3", "unite": "heures", "donnees": "Synthétiques (Azure PdM, jeu d'essai)", "n_unites": "443", "n_pannes": "246", "n_censures": "197", "beta": "2.162", "beta_bas": "1.97", "beta_haut": "2.355", "eta": "3742", "mttf": "3314", "b10": "1322", "b5": "947", "meilleure_loi": "Weibull", "source": "Rapport Azure PdM, section 6 (B5 recalculé depuis β et η)"}, {"id": "comp3", "systeme": "Machine Azure — comp3", "role": "Banc d'essai — méthode M3", "unite": "heures", "donnees": "Synthétiques (Azure PdM, jeu d'essai)", "n_unites": "357", "n_pannes": "173", "n_censures": "184", "beta": "1.48", "beta_bas": "1.31", "beta_haut": "1.65", "eta": "5548", "mttf": "5018", "b10": "1210", "b5": "746", "meilleure_loi": "Weibull", "source": "Rapport Azure PdM, section 6 (B5 recalculé depuis β et η)"}, {"id": "comp4", "systeme": "Machine Azure — comp4", "role": "Banc d'essai — méthode M3", "unite": "heures", "donnees": "Synthétiques (Azure PdM, jeu d'essai)", "n_unites": "363", "n_pannes": "171", "n_censures": "192", "beta": "2.22", "beta_bas": "1.97", "beta_haut": "2.46", "eta": "4966", "mttf": "4398", "b10": "1801", "b5": "1303", "meilleure_loi": "Weibull", "source": "Rapport Azure PdM, section 6 (B5 recalculé depuis β et η)"}], "pronostic": [{"id": "bat", "systeme": "Batteries Li-ion", "methode": "M1 — Régression sur l'indicateur de santé (SOH)", "indicateur": "Erreur médiane du RUL à 500 cycles", "erreur_capteurs": "96.9", "erreur_age": "194.8", "unite": "cycles", "couverture_ic90": "90 %", "source": "Rapport batteries, tableaux 9 et 10", "gain_pct": "50.3"}, {"id": "eol", "systeme": "Multiplicateur AE-61", "methode": "M2 — XGBoost sur indicateurs SCADA + intervalles", "indicateur": "Erreur absolue moyenne du RUL", "erreur_capteurs": "347", "erreur_age": "491", "unite": "jours", "couverture_ic90": "84 %", "source": "Rapport éolienne, tableau 9 et section 4.4", "gain_pct": "29.3"}], "matrice": [{"cle": "M1-bat", "methode": "M1 — Régression SOH", "systeme": "Batteries", "statut": "Fait", "resultat": "RUL : −50 % d'erreur vs âge seul (500 cycles)"}, {"cle": "M1-eol", "methode": "M1 — Régression SOH", "systeme": "AE-61", "statut": "À faire", "resultat": "Expérience croisée prévue dans le projet"}, {"cle": "M1-az", "methode": "M1 — Régression SOH", "systeme": "Azure", "statut": "À faire", "resultat": "Expérience croisée prévue dans le projet"}, {"cle": "M2-bat", "methode": "M2 — XGBoost RUL", "systeme": "Batteries", "statut": "À faire", "resultat": "Expérience croisée prévue dans le projet"}, {"cle": "M2-eol", "methode": "M2 — XGBoost RUL", "systeme": "AE-61", "statut": "Fait", "resultat": "RUL : MAE 347 j vs 491 j ; 32/33 pannes détectées"}, {"cle": "M2-az", "methode": "M2 — XGBoost RUL", "systeme": "Azure", "statut": "À faire", "resultat": "Expérience croisée prévue dans le projet"}, {"cle": "M3-bat", "methode": "M3 — Alerte à horizon court", "systeme": "Batteries", "statut": "À faire", "resultat": "Expérience croisée prévue dans le projet"}, {"cle": "M3-eol", "methode": "M3 — Alerte à horizon court", "systeme": "AE-61", "statut": "À faire", "resultat": "Expérience croisée prévue dans le projet"}, {"cle": "M3-az", "methode": "M3 — Alerte à horizon court", "systeme": "Azure", "statut": "Fait", "resultat": "Rappel 0,92 ; précision 0,53 (panne < 24 h)"}], "politiques": [{"cle": "eol-corr", "systeme": "Multiplicateur AE-61", "politique": "Corrective seule", "cout": "38.7", "gain_pct": "0", "disponibilite": "99.61", "pannes_subies": "33 / 33", "source": "Rapport éolienne, tableau 18"}, {"cle": "eol-age", "systeme": "Multiplicateur AE-61", "politique": "Âge fixe T = 1 478 j (B5)", "cout": "15.2", "gain_pct": "", "disponibilite": "99.78", "pannes_subies": "1 / 33", "source": "Rapport éolienne, tableau 18"}, {"cle": "eol-pred", "systeme": "Multiplicateur AE-61", "politique": "Prédictive (agents)", "cout": "9.4", "gain_pct": "", "disponibilite": "99.87", "pannes_subies": "1 / 33", "source": "Rapport éolienne, tableau 18"}, {"cle": "bat-corr", "systeme": "Batteries Li-ion", "politique": "Sans prévention", "cout": "", "gain_pct": "0", "disponibilite": "99.227", "pannes_subies": "", "source": "Rapport batteries, tableau 13"}, {"cle": "bat-age", "systeme": "Batteries Li-ion", "politique": "Âge fixe T = 471,5 cycles (B5)", "cout": "", "gain_pct": "47.1", "disponibilite": "99.509", "pannes_subies": "", "source": "Rapport batteries, section 5.5"}, {"cle": "az-act", "systeme": "Machine Azure (4 composants en série)", "politique": "Politique actuelle du jeu de données", "cout": "", "gain_pct": "", "disponibilite": "99.123", "pannes_subies": "", "source": "Rapport Azure, section 9"}], "amdec": [{"cle": "eol-0", "systeme": "Multiplicateur AE-61", "element": "Multiplicateur — engrenages", "mode": "Usure, écaillage des dents", "criticite": "30", "criticite_apres": "10", "echelle_max": "80", "source": "Rapport éolienne, tableau 19 (C = F×G×N)"}, {"cle": "eol-1", "systeme": "Multiplicateur AE-61", "element": "Pales", "mode": "Érosion, micro-fissures", "criticite": "27", "criticite_apres": "18", "echelle_max": "80", "source": "Rapport éolienne, tableau 19 (C = F×G×N)"}, {"cle": "eol-2", "systeme": "Multiplicateur AE-61", "element": "Roulements du multiplicateur", "mode": "Défaut de roulement", "criticite": "24", "criticite_apres": "12", "echelle_max": "80", "source": "Rapport éolienne, tableau 19 (C = F×G×N)"}, {"cle": "eol-3", "systeme": "Multiplicateur AE-61", "element": "Roulements du générateur", "mode": "Défaillance de palier", "criticite": "24", "criticite_apres": "12", "echelle_max": "80", "source": "Rapport éolienne, tableau 19 (C = F×G×N)"}, {"cle": "eol-4", "systeme": "Multiplicateur AE-61", "element": "Bobinage stator/rotor", "mode": "Surchauffe, court-circuit", "criticite": "20", "criticite_apres": "10", "echelle_max": "80", "source": "Rapport éolienne, tableau 19 (C = F×G×N)"}, {"cle": "bat-5", "systeme": "Batteries Li-ion", "element": "Cellule Li-ion", "mode": "Plaquage de lithium", "criticite": "192", "criticite_apres": "", "echelle_max": "1000", "source": "Rapport batteries, tableau 14 (RPN = G×O×D)"}, {"cle": "bat-6", "systeme": "Batteries Li-ion", "element": "Cellule Li-ion", "mode": "Emballement thermique", "criticite": "140", "criticite_apres": "", "echelle_max": "1000", "source": "Rapport batteries, tableau 14 (RPN = G×O×D)"}, {"cle": "bat-7", "systeme": "Batteries Li-ion", "element": "Cellule Li-ion", "mode": "Décomposition de l'électrolyte", "criticite": "126", "criticite_apres": "", "echelle_max": "1000", "source": "Rapport batteries, tableau 14 (RPN = G×O×D)"}, {"cle": "bat-8", "systeme": "Batteries Li-ion", "element": "Cellule Li-ion", "mode": "Fissuration des électrodes", "criticite": "100", "criticite_apres": "", "echelle_max": "1000", "source": "Rapport batteries, tableau 14 (RPN = G×O×D)"}, {"cle": "bat-9", "systeme": "Batteries Li-ion", "element": "Cellule Li-ion", "mode": "Croissance de la couche SEI", "criticite": "96", "criticite_apres": "", "echelle_max": "1000", "source": "Rapport batteries, tableau 14 (RPN = G×O×D)"}], "contexte": [{"cle": "n_ae61", "valeur": "27", "libelle": "éoliennes MADE AE-61", "source": "thewindpower.net, fiche du parc de Sidi Daoud"}, {"cle": "puissance_ae61_kw", "valeur": "1320", "libelle": "kW par éolienne", "source": "thewindpower.net"}, {"cle": "parc_mw", "valeur": "53.6", "libelle": "MW installés au total", "source": "thewindpower.net"}, {"cle": "anciennes_remplacees", "valeur": "32", "libelle": "anciennes éoliennes démontées", "source": "La Presse, 29/09/2026"}, {"cle": "nouvelles_turbines", "valeur": "7", "libelle": "nouvelles turbines", "source": "La Presse, 29/09/2026"}, {"cle": "budget_md", "valeur": "102", "libelle": "millions de dinars (prêt KfW)", "source": "La Presse, 29/09/2026"}, {"cle": "fin_travaux", "valeur": "2027", "libelle": "fin prévue de la réhabilitation", "source": "La Presse, 29/09/2026"}], "parc": [{"id": "AE61-01", "tranche": "Tranche 3", "age_multiplicateur_j": 3, "rul_median_j": 2852, "p_panne_180j": 0.0, "niveau": "OK"}, {"id": "AE61-02", "tranche": "Tranche 3", "age_multiplicateur_j": 834, "rul_median_j": 2027, "p_panne_180j": 0.6, "niveau": "OK"}, {"id": "AE61-03", "tranche": "Tranche 3", "age_multiplicateur_j": 3013, "rul_median_j": 488, "p_panne_180j": 19.8, "niveau": "Programmée"}, {"id": "AE61-04", "tranche": "Tranche 3", "age_multiplicateur_j": 2394, "rul_median_j": 769, "p_panne_180j": 10.8, "niveau": "Programmée"}, {"id": "AE61-05", "tranche": "Tranche 3", "age_multiplicateur_j": 508, "rul_median_j": 2348, "p_panne_180j": 0.2, "niveau": "OK"}, {"id": "AE61-06", "tranche": "Tranche 3", "age_multiplicateur_j": 68, "rul_median_j": 2787, "p_panne_180j": 0.0, "niveau": "OK"}, {"id": "AE61-07", "tranche": "Tranche 3", "age_multiplicateur_j": 2854, "rul_median_j": 548, "p_panne_180j": 17.2, "niveau": "Programmée"}, {"id": "AE61-08", "tranche": "Tranche 3", "age_multiplicateur_j": 868, "rul_median_j": 1994, "p_panne_180j": 0.7, "niveau": "OK"}, {"id": "AE61-09", "tranche": "Tranche 3", "age_multiplicateur_j": 974, "rul_median_j": 1892, "p_panne_180j": 0.9, "niveau": "OK"}, {"id": "AE61-10", "tranche": "Tranche 3", "age_multiplicateur_j": 2928, "rul_median_j": 519, "p_panne_180j": 18.4, "niveau": "Programmée"}, {"id": "AE61-11", "tranche": "Tranche 3", "age_multiplicateur_j": 798, "rul_median_j": 2062, "p_panne_180j": 0.6, "niveau": "OK"}, {"id": "AE61-12", "tranche": "Tranche 3", "age_multiplicateur_j": 1281, "rul_median_j": 1604, "p_panne_180j": 2.0, "niveau": "OK"}, {"id": "AE61-13", "tranche": "Tranche 3", "age_multiplicateur_j": 1918, "rul_median_j": 1077, "p_panne_180j": 5.9, "niveau": "Surveillance"}, {"id": "AE61-14", "tranche": "Tranche 3", "age_multiplicateur_j": 2388, "rul_median_j": 773, "p_panne_180j": 10.8, "niveau": "Programmée"}, {"id": "AE61-15", "tranche": "Tranche 3", "age_multiplicateur_j": 3060, "rul_median_j": 471, "p_panne_180j": 20.6, "niveau": "Programmée"}, {"id": "AE61-16", "tranche": "Tranche 3", "age_multiplicateur_j": 3112, "rul_median_j": 454, "p_panne_180j": 21.5, "niveau": "Programmée"}, {"id": "AE61-17", "tranche": "Tranche 3", "age_multiplicateur_j": 942, "rul_median_j": 1922, "p_panne_180j": 0.9, "niveau": "OK"}, {"id": "AE61-18", "tranche": "Tranche 3", "age_multiplicateur_j": 2527, "rul_median_j": 698, "p_panne_180j": 12.5, "niveau": "Programmée"}, {"id": "AE61-19", "tranche": "Tranche 3", "age_multiplicateur_j": 2284, "rul_median_j": 833, "p_panne_180j": 9.5, "niveau": "Surveillance"}, {"id": "AE61-20", "tranche": "Tranche 3", "age_multiplicateur_j": 680, "rul_median_j": 2178, "p_panne_180j": 0.4, "niveau": "OK"}, {"id": "AE61-21", "tranche": "Tranche 3", "age_multiplicateur_j": 418, "rul_median_j": 2438, "p_panne_180j": 0.1, "niveau": "OK"}, {"id": "AE61-22", "tranche": "Tranche 3", "age_multiplicateur_j": 1927, "rul_median_j": 1071, "p_panne_180j": 6.0, "niveau": "Surveillance"}, {"id": "AE61-23", "tranche": "Tranche 3", "age_multiplicateur_j": 1883, "rul_median_j": 1103, "p_panne_180j": 5.6, "niveau": "Surveillance"}, {"id": "AE61-24", "tranche": "Tranche 3", "age_multiplicateur_j": 2323, "rul_median_j": 810, "p_panne_180j": 10.0, "niveau": "Surveillance"}, {"id": "AE61-25", "tranche": "Tranche 3", "age_multiplicateur_j": 961, "rul_median_j": 1904, "p_panne_180j": 0.9, "niveau": "OK"}, {"id": "AE61-26", "tranche": "Tranche 3", "age_multiplicateur_j": 4, "rul_median_j": 2851, "p_panne_180j": 0.0, "niveau": "OK"}, {"id": "AE61-27", "tranche": "Tranche 2", "age_multiplicateur_j": 2505, "rul_median_j": 709, "p_panne_180j": 12.2, "niveau": "Programmée"}]};</script>
+<script>
+(function () {
+  const RAW = window.__DATA__, DEF = {r: 5, turbine: "", sys: "eol"};
+  let params = Object.assign({}, DEF);
+  const calcs = [], draws = {}, cache = {}, onDataFns = [], mounted = new Map();
+  function compute() {
+    for (const k in RAW) cache[k] = {status: "ok", data: RAW[k]};
+    for (const c of calcs) { try { cache[c.id] = {status: "ok", data: c.fn(...c.inputs.map((i) => (cache[i] ? cache[i].data : [])))}; } catch (e) { console.error(c.id, e); cache[c.id] = {status: "error", data: []}; } }
+  }
+  function runDraws() {
+    for (const [name, f] of Object.entries(draws)) document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      try { if (typeof f === "function") f(el); else { let m = mounted.get(el); if (!m) { m = {made: f.mount(el)}; mounted.set(el, m); } if (f.update) f.update(el, m.made); } } catch (e) { console.error(name, e); }
+    });
+  }
+  function refresh() { compute(); onDataFns.forEach((f) => { try { f(); } catch (e) { console.error(e); } }); runDraws(); }
+  window.dash = {
+    data: (id) => cache[id] || {status: "missing", data: []},
+    calc: (id, o) => calcs.push(Object.assign({id}, o)),
+    draw: (name, f) => { draws[name] = f; },
+    params: () => params,
+    setParams: (p) => { Object.assign(params, p); refresh(); },
+    resetParams: () => { params = Object.assign({}, DEF); refresh(); },
+    onData: (fn) => onDataFns.push(fn),
+    setLink: (n) => history.replaceState(null, "", "#" + n),
+    colors: ["#2dd4bf", "#38bdf8", "#818cf8", "#c084fc", "#f59e0b", "#fb7185"]
+  };
+  window.__start = () => { refresh(); let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(runDraws, 150); }); };
+})();
+</script>
+<script>
+/* ---------- utilitaires partagés ---------- */
+const fr = d3.formatLocale({decimal: ",", thousands: " ", grouping: [3], currency: ["", " DT"]});
+window.SD = {
+  fr,
+  fmt: {
+    int: fr.format(",.0f"), dec1: fr.format(",.1f"), dec2: fr.format(",.2f"),
+    txt: (v) => String(v)
+  },
+  SEUILS: [{n: "Urgente", p: 30, c: "#b3261e"}, {n: "Programmée", p: 10, c: "#d9572b"}, {n: "Surveillance", p: 2, c: "#e3a21a"}, {n: "OK", p: 0, c: "#4f8a4b"}],
+  COUL: {bat: "#7b4fa0", eol: "#1f6f8b", comp1: "#d9572b", comp2: "#e3a21a", comp3: "#8c4a2f", comp4: "#c98b6b"},
+  NOM: {bat: "Batteries Li-ion", eol: "Multiplicateur AE-61", comp1: "Azure comp1", comp2: "Azure comp2", comp3: "Azure comp3", comp4: "Azure comp4"},
+  ACTION: {
+    "OK": "Fonctionnement normal : suivi standard des capteurs.",
+    "Surveillance": "Contrôle renforcé : analyse d'huile et suivi vibratoire rapproché.",
+    "Programmée": "Planifier le remplacement : commander les pièces, réserver la grue, viser une période de vent faible.",
+    "Urgente": "Arrêt sécurisé et remplacement dans les meilleurs délais."
+  },
+  niveau(p) { for (const s of window.SD.SEUILS) if (p >= s.p) return s; return window.SD.SEUILS[3]; },
+  weib(beta, eta) {
+    const R = (t) => Math.exp(-Math.pow(t / eta, beta));
+    return {R};
+  },
+  /* coût relatif C(T)/C_corr pour x = T/eta, Weibull normalisée (eta = 1) */
+  coutRel(beta, r, x) {
+    const m = 300, h = x / m; let s = 0;
+    for (let k = 0; k <= m; k++) { const w = (k === 0 || k === m) ? 0.5 : 1; s += w * Math.exp(-Math.pow(k * h, beta)); }
+    const I = s * h, R = Math.exp(-Math.pow(x, beta));
+    const mttf = Math.exp(lgamma(1 + 1 / beta));
+    return ((R + r * (1 - R)) / I) / (r / mttf);
+  },
+  num: (v) => (v === null || v === undefined || v === "") ? null : Number(v)
+};
+function lgamma(z) { // Lanczos
+  const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+  z -= 1; let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
+  const t = z + g + 0.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+window.SD.lgamma = lgamma;
+
+/* graphique en lignes réutilisable, avec infobulle */
+window.SD.lines = function (el, series, o) {
+  el.replaceChildren();
+  const W = Math.max(260, el.clientWidth), H = o.height || 280;
+  const m = {t: 10, r: 14, b: 38, l: 48};
+  const all = series.flatMap((s) => s.pts);
+  const x = d3.scaleLinear().domain(o.xDomain || d3.extent(all, (d) => d.x)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain(o.yDomain || [0, d3.max(all, (d) => d.y)]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", o.aria);
+  svg.append("g").attr("class", "grid").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat("")).call((g) => g.select(".domain").remove());
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat(o.xFmt));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(o.yFmt));
+  svg.append("text").attr("x", W - m.r).attr("y", H - 4).attr("text-anchor", "end").attr("fill", "#6b7280").attr("font-size", 11).text(o.xLabel);
+  if (o.ref !== undefined) svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(o.ref)).attr("y2", y(o.ref)).attr("stroke", "#9aa0aa").attr("stroke-dasharray", "4 4");
+  const line = d3.line().x((d) => x(d.x)).y((d) => y(d.y));
+  const clipId = "sdclip" + Math.random().toString(36).slice(2, 9);
+  svg.append("clipPath").attr("id", clipId).append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b);
+  const plot = svg.append("g").attr("clip-path", `url(#${clipId})`);
+  for (const s of series) plot.append("path").datum(s.pts).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", s.width || 2.2).attr("stroke-dasharray", s.dash || null).attr("d", line);
+  for (const p of (o.points || [])) svg.append("circle").attr("cx", x(p.x)).attr("cy", y(p.y)).attr("r", 5).attr("fill", p.color).attr("stroke", "#fffaf2").attr("stroke-width", 2);
+  const tip = document.createElement("div"); tip.className = "sd-tip"; tip.hidden = true; el.appendChild(tip);
+  const vline = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "#d6cfc3").style("display", "none");
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+    .on("pointermove", (ev) => {
+      const [px] = d3.pointer(ev); const xv = x.invert(px);
+      vline.attr("x1", px).attr("x2", px).style("display", null);
+      tip.replaceChildren();
+      const t = document.createElement("div"); t.className = "t"; t.textContent = o.tipX(xv); tip.appendChild(t);
+      for (const s of series) {
+        const i = d3.bisector((d) => d.x).center(s.pts, xv); const d = s.pts[i]; if (!d) continue;
+        const row = document.createElement("div"); const sw = document.createElement("span");
+        sw.style.cssText = `display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:${s.color}`;
+        row.appendChild(sw); row.appendChild(document.createTextNode(`${s.label} : ${o.tipY(d.y)}`)); tip.appendChild(row);
+      }
+      tip.hidden = false;
+      const left = Math.min(px + 12, W - tip.offsetWidth - 4); tip.style.left = Math.max(0, left) + "px"; tip.style.top = (m.t + 4) + "px";
+    })
+    .on("pointerleave", () => { tip.hidden = true; vline.style("display", "none"); });
+};
+
+/* palette de la surface 3D : faible coût -> fort coût */
+window.SD.rampe = d3.interpolateRgbBasis(["#1f6f8b", "#4f9a8a", "#a9b85a", "#e3a21a", "#d9572b"]);
+</script>
+<script>
+/* ---------- calculs ---------- */
+dash.calc("parc_niveaux", {
+  title: "Parc AE-61 avec niveau d'alerte",
+  description: "Niveau d'alerte de chaque multiplicateur selon sa probabilité de panne sous 180 jours (seuils 2 %, 10 %, 30 %).",
+  inputs: ["parc"],
+  fn: (parc) => parc.map((t) => {
+    const p = Number(t.p_panne_180j);
+    const niveau = p >= 30 ? "Urgente" : p >= 10 ? "Programmée" : p >= 2 ? "Surveillance" : "OK";
+    return {id: t.id, tranche: t.tranche, age_multiplicateur_j: Number(t.age_multiplicateur_j), rul_median_j: Number(t.rul_median_j), p_panne_180j: p, niveau};
+  })
+});
+
+dash.calc("synthese_parc", {
+  title: "Synthèse du parc",
+  description: "Nombre de multiplicateurs par niveau d'alerte ; « à planifier » = niveau Programmée ou Urgente.",
+  inputs: ["parc_niveaux"],
+  fn: (parc_niveaux) => {
+    const c = (n) => parc_niveaux.filter((t) => t.niveau === n).length;
+    return [{n: parc_niveaux.length, ok: c("OK"), surveillance: c("Surveillance"), programmee: c("Programmée"), urgente: c("Urgente"), a_planifier: c("Programmée") + c("Urgente")}];
+  }
+});
+
+dash.calc("turbine_sel", {
+  title: "Éolienne sélectionnée",
+  description: "L'éolienne choisie sur la page ; par défaut, celle dont le risque sous 180 jours est le plus élevé.",
+  inputs: ["parc_niveaux"],
+  fn: (parc_niveaux) => {
+    const id = dash.params().turbine;
+    let t = parc_niveaux.find((r) => r.id === id);
+    if (!t) t = parc_niveaux.slice().sort((a, b) => b.p_panne_180j - a.p_panne_180j)[0];
+    return t ? [t] : [];
+  }
+});
+
+dash.calc("courbe_turbine", {
+  title: "Fiabilité conditionnelle de l'éolienne sélectionnée",
+  description: "R(a+t)/R(a) sur 1 500 jours, avec la loi de Weibull du multiplicateur AE-61.",
+  inputs: ["turbine_sel", "systemes"],
+  fn: (turbine_sel, systemes) => {
+    const s = systemes.find((r) => r.id === "eol"); const t = turbine_sel[0];
+    if (!s || !t) return [];
+    const beta = Number(s.beta), eta = Number(s.eta), a = t.age_multiplicateur_j;
+    const R = (u) => Math.exp(-Math.pow(u / eta, beta));
+    const out = []; for (let j = 0; j <= 1500; j += 25) out.push({jour: j, R: R(a + j) / R(a)});
+    return out;
+  }
+});
+
+dash.calc("fiab_norm", {
+  title: "Fiabilité normalisée des systèmes",
+  description: "R(x) = exp(−x^β) avec x = t/η, pour chaque système (paramètres Weibull des rapports).",
+  inputs: ["systemes"],
+  fn: (systemes) => {
+    const out = [];
+    for (const s of systemes) { const beta = Number(s.beta); for (let i = 0; i <= 50; i++) { const x = i * 0.04; out.push({id: s.id, x, R: Math.exp(-Math.pow(x, beta))}); } }
+    return out;
+  }
+});
+
+dash.calc("cout_rel", {
+  title: "Coût relatif selon l'âge de remplacement",
+  description: "C(T) divisé par le coût du tout-correctif, pour le rapport Cc/Cp choisi, en fonction de T/η.",
+  inputs: ["systemes"],
+  fn: (systemes) => {
+    const r = Number(dash.params().r) || 5; const out = [];
+    for (const s of systemes) { const beta = Number(s.beta); for (let i = 1; i <= 60; i++) { const x = i * 0.03; out.push({id: s.id, x, c_rel: window.SD.coutRel(beta, r, x)}); } }
+    return out;
+  }
+});
+
+dash.calc("optimum", {
+  title: "Âge optimal T* et gain",
+  description: "T* minimise C(T) (recherche par section dorée sur T/η) ; gain = 1 − C(T*)/coût du tout-correctif.",
+  inputs: ["systemes"],
+  fn: (systemes) => {
+    const r = Number(dash.params().r) || 5;
+    return systemes.map((s) => {
+      const beta = Number(s.beta), eta = Number(s.eta), f = (x) => window.SD.coutRel(beta, r, x);
+      let a = 0.02, b = 3, g = (Math.sqrt(5) - 1) / 2;
+      for (let k = 0; k < 60; k++) { const c = b - g * (b - a), d = a + g * (b - a); if (f(c) < f(d)) b = d; else a = c; }
+      const x = (a + b) / 2;
+      return {id: s.id, systeme: s.systeme, unite: s.unite, r, x_opt: Math.round(x * 1000) / 1000, t_opt: Math.round(x * eta), gain_pct: Math.round(1000 * (1 - f(x))) / 10};
+    });
+  }
+});
+
+dash.calc("gain_politiques", {
+  title: "Facteur de réduction du coût (AE-61)",
+  description: "Coût de la politique corrective divisé par le coût de chaque politique du multiplicateur AE-61.",
+  inputs: ["politiques"],
+  fn: (politiques) => {
+    const corr = politiques.find((p) => p.cle === "eol-corr");
+    return politiques.filter((p) => p.cle.startsWith("eol")).map((p) => ({cle: p.cle, facteur: Math.round(10 * Number(corr.cout) / Number(p.cout)) / 10}));
+  }
+});
+
+dash.calc("avancement", {
+  title: "Avancement de la matrice",
+  description: "Nombre d'expériences méthode × système déjà faites, sur le total.",
+  inputs: ["matrice"],
+  fn: (matrice) => [{faites: matrice.filter((m) => m.statut === "Fait").length, total: matrice.length}]
+});
+
+dash.calc("surface_cout", {
+  title: "Surface de coût (âge × rapport de coûts)",
+  description: "C(T)/coût du tout-correctif pour le système choisi, sur une grille T/η de 0,08 à 1,6 et Cc/Cp de 2 à 20.",
+  inputs: ["systemes"],
+  fn: (systemes) => {
+    const id = dash.params().sys || "eol"; const s = systemes.find((r) => r.id === id) || systemes.find((r) => r.id === "eol");
+    if (!s) return [];
+    const beta = Number(s.beta), out = [];
+    for (let r = 2; r <= 20; r++) for (let i = 0; i <= 38; i++) { const x = 0.08 + i * 0.04; out.push({id: s.id, r, x: Math.round(x * 100) / 100, c: window.SD.coutRel(beta, r, x)}); }
+    return out;
+  }
+});
+
+dash.calc("trajectoire_opt", {
+  title: "Âge optimal selon le rapport de coûts",
+  description: "T* (en T/η et en unité du système) pour Cc/Cp de 2 à 20, système choisi.",
+  inputs: ["systemes"],
+  fn: (systemes) => {
+    const id = dash.params().sys || "eol"; const s = systemes.find((r) => r.id === id) || systemes.find((r) => r.id === "eol");
+    if (!s) return [];
+    const beta = Number(s.beta), eta = Number(s.eta), out = [];
+    for (let r = 2; r <= 20; r++) {
+      const f = (x) => window.SD.coutRel(beta, r, x); let a = 0.02, b = 3; const g = (Math.sqrt(5) - 1) / 2;
+      for (let k = 0; k < 50; k++) { const c = b - g * (b - a), d = a + g * (b - a); if (f(c) < f(d)) b = d; else a = c; }
+      const x = (a + b) / 2; out.push({id: s.id, r, x_opt: Math.round(x * 1000) / 1000, t_opt: Math.round(x * eta), c_opt: f(x), unite: s.unite});
+    }
+    return out;
+  }
+});
+</script>
+<script>
+/* ---------- dessins ---------- */
+const SD = window.SD;
+
+/* valeur simple marquée par data-source / data-field / data-where|data-row */
+dash.draw("val", (el) => {
+  const src = el.dataset.source, field = el.dataset.field, d = dash.data(src);
+  if (d.status !== "ok" || !Array.isArray(d.data)) { el.textContent = "—"; return; }
+  let row;
+  if (el.dataset.where) { const [k, v] = el.dataset.where.split("="); row = d.data.find((r) => String(r[k]) === decodeURIComponent(v)); }
+  else row = d.data[Number(el.dataset.row || 0)];
+  const v = row ? row[field] : null;
+  if (v === null || v === undefined || v === "") { el.textContent = "—"; return; }
+  const f = SD.fmt[el.dataset.fmt || "txt"];
+  el.textContent = el.dataset.fmt === "txt" ? String(v) : f(Number(v));
+});
+
+dash.draw("r-val", (el) => { el.textContent = String(Number(dash.params().r) || 5); });
+
+dash.draw("legende-niveaux", (el) => {
+  el.replaceChildren();
+  const lab = {Urgente: "≥ 30 %", "Programmée": "10–30 %", Surveillance: "2–10 %", OK: "< 2 %"};
+  for (const s of SD.SEUILS.slice().reverse()) {
+    const sp = document.createElement("span"); const i = document.createElement("i"); i.className = "dot"; i.style.background = s.c; i.style.color = s.c;
+    sp.appendChild(i); sp.appendChild(document.createTextNode(`${s.n} (${lab[s.n]})`)); el.appendChild(sp);
+  }
+});
+
+dash.draw("legende-systemes", (el) => {
+  el.replaceChildren();
+  for (const id of Object.keys(SD.NOM)) {
+    const sp = document.createElement("span"); const i = document.createElement("i"); i.style.background = SD.COUL[id];
+    if (id.startsWith("comp")) i.style.opacity = ".8";
+    sp.appendChild(i); sp.appendChild(document.createTextNode(SD.NOM[id])); el.appendChild(sp);
+  }
+});
+
+dash.draw("badge-sel", (el) => {
+  const s = dash.data("turbine_sel"); el.replaceChildren();
+  if (s.status !== "ok" || !s.data[0]) return;
+  const t = s.data[0]; const b = document.createElement("span"); b.className = "sd-badge";
+  b.style.background = SD.niveau(t.p_panne_180j).c; b.textContent = t.niveau; el.appendChild(b);
+});
+
+dash.draw("action-sel", (el) => {
+  const s = dash.data("turbine_sel");
+  if (s.status !== "ok" || !s.data[0]) { el.textContent = "—"; return; }
+  el.textContent = "Action recommandée : " + SD.ACTION[s.data[0].niveau];
+});
+
+dash.draw("courbe-turbine", (el) => {
+  const d = dash.data("courbe_turbine"), s = dash.data("turbine_sel");
+  if (d.status !== "ok" || !d.data.length) { el.replaceChildren(); el.textContent = d.status === "error" ? "Courbe indisponible." : "—"; return; }
+  const id = s.data && s.data[0] ? s.data[0].id : "";
+  SD.lines(el, [{label: id, color: "#1f6f8b", pts: d.data.map((r) => ({x: r.jour, y: r.R}))}], {
+    height: 220, yDomain: [0, 1], xDomain: [0, 1500], ref: 0.5,
+    xFmt: (v) => SD.fmt.int(v), yFmt: (v) => SD.fmt.int(v * 100) + " %", xLabel: "jours à partir d'aujourd'hui",
+    tipX: (v) => `dans ${SD.fmt.int(v)} jours`, tipY: (v) => `${SD.fmt.dec1(v * 100)} % de survie`,
+    aria: `Probabilité que le multiplicateur de ${id} survive dans les 1500 prochains jours`
+  });
+});
+
+dash.draw("fiab", (el) => {
+  const d = dash.data("fiab_norm");
+  if (d.status !== "ok") { el.replaceChildren(); el.textContent = d.status === "error" ? "Courbes indisponibles." : "—"; return; }
+  const ids = [...new Set(d.data.map((r) => r.id))];
+  const series = ids.map((id) => ({label: SD.NOM[id] || id, color: SD.COUL[id] || "#6b7280", dash: id.startsWith("comp") ? "5 4" : null, width: id.startsWith("comp") ? 1.6 : 2.6, pts: d.data.filter((r) => r.id === id).map((r) => ({x: r.x, y: r.R}))}));
+  SD.lines(el, series, {yDomain: [0, 1], xDomain: [0, 2], xFmt: (v) => SD.fmt.dec1(v), yFmt: (v) => SD.fmt.int(v * 100) + " %", xLabel: "t / η",
+    tipX: (v) => `t / η = ${SD.fmt.dec2(v)}`, tipY: (v) => `${SD.fmt.dec1(v * 100)} %`, aria: "Fiabilité normalisée des six courbes Weibull en fonction de t sur eta"});
+});
+
+dash.draw("table-systemes", (el) => {
+  const d = dash.data("systemes"); el.replaceChildren();
+  if (d.status !== "ok") { const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = 10; td.textContent = d.status === "error" ? "Tableau indisponible." : "—"; return; }
+  for (const s of d.data) {
+    const tr = el.insertRow(); tr.dataset.key = s.id;
+    const cells = [[s.systeme], [s.unite], [s.n_pannes, "num"], [s.n_censures, "num"], [s.beta, "num"], [s.eta, "num"], [s.mttf, "num"], [s.b10, "num"], [s.b5, "num"], [s.meilleure_loi]];
+    for (const [v, c] of cells) { const td = tr.insertCell(); if (c) td.className = c; td.textContent = c ? SD.fr.format(",")(Number(v)) : v; }
+    tr.cells[0].style.borderLeft = `3px solid ${SD.COUL[s.id]}`;
+  }
+});
+
+dash.draw("barres-pronostic", (el) => {
+  const d = dash.data("pronostic"); el.replaceChildren();
+  if (d.status !== "ok") { el.textContent = d.status === "error" ? "Données indisponibles." : "—"; return; }
+  for (const p of d.data) {
+    const box = document.createElement("div");
+    const h = document.createElement("div"); h.style.cssText = "display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px";
+    const t = document.createElement("b"); t.textContent = p.systeme; t.style.fontSize = "14px";
+    const g = document.createElement("span"); g.className = "sd-gain"; g.textContent = `−${SD.fmt.dec1(Number(p.gain_pct))} % d'erreur`;
+    g.dataset.source = "pronostic"; g.dataset.field = "gain_pct"; g.dataset.where = `id=${p.id}`;
+    h.append(t, g); box.appendChild(h);
+    const sub = document.createElement("div"); sub.className = "sd-note"; sub.style.margin = "0 0 8px"; sub.textContent = `${p.methode} · ${p.indicateur}`; box.appendChild(sub);
+    const max = Math.max(Number(p.erreur_age), Number(p.erreur_capteurs));
+    for (const [lab, f, col] of [["Âge seul", "erreur_age", "#cfc6b8"], ["Capteurs", "erreur_capteurs", "#1f6f8b"]]) {
+      const row = document.createElement("div"); row.className = "sd-bar-row"; row.style.marginBottom = "6px";
+      const l = document.createElement("span"); l.textContent = lab; l.style.color = "#6b7280";
+      const tr = document.createElement("div"); tr.className = "sd-bar-track"; const fi = document.createElement("div"); fi.className = "sd-bar-fill";
+      fi.style.width = (100 * Number(p[f]) / max) + "%"; fi.style.background = col; tr.appendChild(fi);
+      const v = document.createElement("span"); v.style.fontVariantNumeric = "tabular-nums";
+      const n = document.createElement("span"); n.textContent = SD.fr.format(",")(Number(p[f])); n.dataset.source = "pronostic"; n.dataset.field = f; n.dataset.where = `id=${p.id}`;
+      v.append(n, document.createTextNode(" " + p.unite));
+      row.append(l, tr, v); box.appendChild(row);
+    }
+    el.appendChild(box);
+  }
+});
+
+dash.draw("matrice", (el) => {
+  const d = dash.data("matrice"); el.replaceChildren();
+  if (d.status !== "ok") { el.textContent = d.status === "error" ? "Matrice indisponible." : "—"; return; }
+  const meth = [...new Set(d.data.map((r) => r.methode))], sys = [...new Set(d.data.map((r) => r.systeme))];
+  const corner = document.createElement("div"); corner.className = "h"; corner.textContent = "Méthode ↓ / Système →"; el.appendChild(corner);
+  for (const s of sys) { const h = document.createElement("div"); h.className = "h"; h.textContent = s; el.appendChild(h); }
+  for (const m of meth) {
+    const h = document.createElement("div"); h.className = "h"; h.textContent = m; el.appendChild(h);
+    for (const s of sys) {
+      const r = d.data.find((x) => x.methode === m && x.systeme === s);
+      const c = document.createElement("div"); c.className = "sd-mcell " + (r && r.statut === "Fait" ? "done" : "todo");
+      const b = document.createElement("b"); b.textContent = r ? r.statut : "";
+      const sp = document.createElement("span"); sp.textContent = r ? r.resultat : "";
+      c.append(b, sp); el.appendChild(c);
+    }
+  }
+});
+
+dash.draw("cout", (el) => {
+  const d = dash.data("cout_rel"), o = dash.data("optimum");
+  if (d.status !== "ok") { el.replaceChildren(); el.textContent = d.status === "error" ? "Courbes indisponibles." : "—"; return; }
+  const ids = [...new Set(d.data.map((r) => r.id))];
+  const series = ids.map((id) => ({label: SD.NOM[id] || id, color: SD.COUL[id] || "#6b7280", dash: id.startsWith("comp") ? "5 4" : null, width: id.startsWith("comp") ? 1.6 : 2.6, pts: d.data.filter((r) => r.id === id).map((r) => ({x: r.x, y: r.c_rel}))}));
+  const pts = o.status === "ok" ? o.data.map((r) => ({x: r.x_opt, y: SD.coutRel(Number((dash.data("systemes").data.find((s) => s.id === r.id) || {}).beta), r.r, r.x_opt), color: SD.COUL[r.id]})) : [];
+  SD.lines(el, series, {yDomain: [0, 1.6], xDomain: [0, 1.8], ref: 1, points: pts, xFmt: (v) => SD.fmt.dec1(v), yFmt: (v) => SD.fmt.dec1(v), xLabel: "âge de remplacement T / η",
+    tipX: (v) => `T / η = ${SD.fmt.dec2(v)}`, tipY: (v) => `${SD.fmt.dec2(v)} × le coût correctif`, aria: "Coût relatif du remplacement préventif selon l'âge de remplacement, pour chaque système"});
+});
+
+dash.draw("table-optimum", (el) => {
+  const d = dash.data("optimum"); el.replaceChildren();
+  if (d.status !== "ok") { const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.textContent = d.status === "error" ? "Tableau indisponible." : "—"; return; }
+  for (const r of d.data) {
+    const tr = el.insertRow(); tr.dataset.key = r.id;
+    const vals = [[SD.NOM[r.id] || r.systeme], [SD.fmt.int(r.t_opt), "num"], [r.unite], [SD.fmt.dec2(r.x_opt), "num"], [SD.fmt.dec1(r.gain_pct), "num"]];
+    for (const [v, c] of vals) { const td = tr.insertCell(); if (c) td.className = c; td.textContent = v; }
+    tr.cells[0].style.borderLeft = `3px solid ${SD.COUL[r.id]}`;
+  }
+});
+
+dash.draw("table-politiques", (el) => {
+  const d = dash.data("politiques"); el.replaceChildren();
+  if (d.status !== "ok") { const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = 4; td.textContent = d.status === "error" ? "Tableau indisponible." : "—"; return; }
+  for (const p of d.data) {
+    const tr = el.insertRow(); tr.dataset.key = p.cle;
+    const vals = [[p.systeme], [p.politique], [p.cout === null || p.cout === "" ? "—" : SD.fr.format(",")(Number(p.cout)), "num"], [SD.fr.format(",")(Number(p.disponibilite)), "num"]];
+    for (const [v, c] of vals) { const td = tr.insertCell(); if (c) td.className = c; td.textContent = v; }
+  }
+});
+
+dash.draw("amdec", (el) => {
+  const d = dash.data("amdec"); el.replaceChildren();
+  if (d.status !== "ok") { el.textContent = d.status === "error" ? "AMDEC indisponible." : "—"; return; }
+  const sys = el.dataset.sys;
+  for (const a of d.data.filter((r) => r.systeme === sys)) {
+    const mx = Number(a.echelle_max), c = Number(a.criticite), ap = a.criticite_apres === null || a.criticite_apres === "" ? null : Number(a.criticite_apres);
+    const row = document.createElement("div"); row.className = "sd-amdec-row";
+    const lab = document.createElement("div"); const m = document.createElement("span"); m.textContent = a.mode; const sm = document.createElement("small"); sm.textContent = a.element; lab.append(m, sm);
+    const tr = document.createElement("div"); tr.className = "sd-bar-track";
+    const f1 = document.createElement("div"); f1.className = "sd-bar-fill"; f1.style.width = (100 * c / mx) + "%"; f1.style.background = c / mx > 0.15 ? "linear-gradient(90deg,#d9572b,#b3261e)" : "linear-gradient(90deg,#e3a21a,#d9572b)"; tr.appendChild(f1);
+    if (ap !== null) { const f2 = document.createElement("div"); f2.className = "sd-bar-fill"; f2.style.width = (100 * ap / mx) + "%"; f2.style.background = "#4f8a4b"; f2.style.height = "4px"; f2.style.top = "auto"; tr.appendChild(f2); }
+    const v = document.createElement("span"); v.style.cssText = "text-align:right;font-weight:700;font-variant-numeric:tabular-nums"; v.textContent = String(c);
+    v.dataset.source = "amdec"; v.dataset.field = "criticite"; v.dataset.where = `cle=${a.cle}`;
+    row.append(lab, tr, v); el.appendChild(row);
+  }
+});
+
+dash.draw("sys-select", (sel) => {
+  const d = dash.data("systemes");
+  sel.replaceChildren(...(d.status === "ok" ? d.data : []).map((s) => new Option(SD.NOM[s.id] || s.systeme, s.id)));
+  sel.value = dash.params().sys || "eol";
+  sel.onchange = () => dash.setParams({sys: sel.value});
+});
+
+dash.draw("readout-opt", (el) => {
+  const d = dash.data("trajectoire_opt"), r = Number(dash.params().r) || 5;
+  el.replaceChildren();
+  if (d.status !== "ok") { el.textContent = "—"; return; }
+  const t = d.data.find((x) => x.r === r); if (!t) { el.textContent = "—"; return; }
+  const n = document.createElement("b"); n.textContent = SD.fmt.int(t.t_opt);
+  n.dataset.source = "trajectoire_opt"; n.dataset.field = "t_opt"; n.dataset.where = `r=${r}`;
+  el.append(document.createTextNode(`Pour Cc/Cp = ${r}, l'âge optimal est de `), n, document.createTextNode(` ${t.unite}.`));
+});
+
+dash.draw("classement", (el) => {
+  const d = dash.data("parc_niveaux"), s = dash.data("turbine_sel"); el.replaceChildren();
+  if (d.status !== "ok") { el.textContent = d.status === "error" ? "Impossible de charger le parc." : "—"; return; }
+  const selId = s.status === "ok" && s.data[0] ? s.data[0].id : null;
+  const rows = d.data.slice().sort((a, b) => b.p_panne_180j - a.p_panne_180j), max = Math.max(1, ...rows.map((r) => r.p_panne_180j));
+  for (const t of rows) {
+    const b = document.createElement("button"); b.type = "button"; if (t.id === selId) b.className = "sel";
+    b.setAttribute("aria-label", `${t.id}, ${t.niveau}`);
+    const id = document.createElement("span"); id.textContent = t.id;
+    const tr = document.createElement("span"); tr.className = "tr"; const fi = document.createElement("span"); fi.className = "fi"; fi.style.display = "block";
+    const col = SD.niveau(t.p_panne_180j).c; fi.style.width = (100 * t.p_panne_180j / max) + "%"; fi.style.background = col;  tr.appendChild(fi);
+    const v = document.createElement("span"); v.style.textAlign = "right";
+    const n = document.createElement("span"); n.textContent = SD.fmt.dec1(t.p_panne_180j); n.dataset.source = "parc_niveaux"; n.dataset.field = "p_panne_180j"; n.dataset.where = `id=${t.id}`;
+    v.append(n, document.createTextNode(" %"));
+    b.append(id, tr, v);
+    b.addEventListener("click", () => dash.setParams({turbine: t.id}));
+    el.appendChild(b);
+  }
+});
+</script>
+<script>/* ---------- moteur 3D minimal (canvas 2D, projection perspective) ---------- */
+const S3 = {
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+  mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  camera(theta, phi, dist, target, W, H) {
+    const pos = [target[0] + dist * Math.cos(phi) * Math.sin(theta), target[1] + dist * Math.sin(phi), target[2] + dist * Math.cos(phi) * Math.cos(theta)];
+    const f = S3.norm(S3.sub(target, pos)), r = S3.norm(S3.cross(f, [0, 1, 0])), u = S3.cross(r, f);
+    return {pos, f, r, u, W, H, F: Math.min(W, H * 1.6) * 0.95};
+  },
+  proj(c, p) {
+    const v = S3.sub(p, c.pos), z = S3.dot(v, c.f);
+    if (z < 0.5) return null;
+    return {x: c.W / 2 + S3.dot(v, c.r) * c.F / z, y: c.H / 2 - S3.dot(v, c.u) * c.F / z, z};
+  },
+  canvas(el, H) {
+    const cv = document.createElement("canvas"); cv.style.cssText = "display:block;width:100%;touch-action:none;cursor:grab";
+    el.appendChild(cv);
+    const size = () => { const W = Math.max(280, el.clientWidth), h = typeof H === "function" ? H(W) : H, dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + "px"; const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return {W, H: h, ctx}; };
+    return {cv, size};
+  },
+  /* glisser pour tourner, clic pour choisir */
+  orbit(cv, st, redraw, onClick) {
+    let down = null;
+    cv.addEventListener("pointerdown", (e) => { down = {x: e.clientX, y: e.clientY, t: st.theta, p: st.phi, moved: false}; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; st.auto = false; });
+    cv.addEventListener("pointermove", (e) => {
+      const b = cv.getBoundingClientRect(); st.mx = e.clientX - b.left; st.my = e.clientY - b.top;
+      if (down) { const dx = e.clientX - down.x, dy = e.clientY - down.y; if (Math.abs(dx) + Math.abs(dy) > 4) down.moved = true;
+        st.theta = down.t - dx * 0.006; st.phi = Math.max(st.minPhi || 0.1, Math.min(st.maxPhi || 1.25, down.p + dy * 0.004)); }
+      redraw();
+    });
+    const up = (e) => { if (down && !down.moved && onClick) onClick(); down = null; cv.style.cursor = "grab"; redraw(); };
+    cv.addEventListener("pointerup", up);
+    cv.addEventListener("pointerleave", () => { st.mx = null; if (!down) redraw(); });
+  }
+};
+window.S3 = S3;
+
+const reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- le parc éolien en 3D ---------- */
+function relief(x, z) { return 3.4 * Math.exp(-Math.pow(z / 15, 2)) + 0.7 * Math.sin(x / 9) * Math.cos(z / 7) + 0.25 * Math.sin(x / 3.7 + z / 5); }
+function disposition(n) { // disposition schématique : deux lignes de crête + une machine isolée
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    if (i === n - 1) { pts.push([47, 9]); continue; }
+    const row = i % 2, k = Math.floor(i / 2), x = -38 + k * 6.2 + row * 3.1, z = row * 8 - 4 + 2.2 * Math.sin(x / 11);
+    pts.push([x, z]);
+  }
+  return pts;
+}
+const YAW = S3.norm([-0.55, 0, 0.83]); // direction d'où vient le vent (schématique)
+
+dash.draw("parc3d", {
+  mount(el) {
+    el.replaceChildren();
+    const {cv, size} = S3.canvas(el, (W) => Math.max(380, Math.min(620, W * 0.56)));
+    const tip = document.createElement("div"); tip.className = "sd-tip"; tip.hidden = true; el.appendChild(tip);
+    const st = {theta: -0.55, phi: 0.36, dist: 92, spin: 0, wind: 1, auto: !reduit, rows: [], pos: [], sel: null, hover: null, mx: null, my: null, minPhi: 0.08, maxPhi: 1.2, cv, tip, size, el};
+    window.P3D = st;
+    let raf = 0, last = 0;
+    const frame = (t) => {
+      if (!el.isConnected) return;
+      const dt = last ? Math.min(60, t - last) : 16; last = t;
+      if (st.auto) st.theta += dt * 0.00005;
+      if (!reduit) st.spin += dt * 0.0035 * st.wind;
+      render(st);
+      raf = requestAnimationFrame(frame);
+    };
+    st.redraw = () => { if (reduit) render(st); };
+    S3.orbit(cv, st, st.redraw, () => { if (st.hover) dash.setParams({turbine: st.hover.id}); });
+    if (reduit) render(st); else raf = requestAnimationFrame(frame);
+    st.stop = () => cancelAnimationFrame(raf);
+    return st;
+  },
+  update(el, st) {
+    const d = dash.data("parc_niveaux"), s = dash.data("turbine_sel");
+    st.rows = d.status === "ok" ? d.data : [];
+    st.sel = s.status === "ok" && s.data[0] ? s.data[0].id : null;
+    st.pos = disposition(st.rows.length);
+    render(st);
+  },
+  unmount(el, st) { if (st && st.stop) st.stop(); }
+});
+
+function render(st) {
+  const {W, H, ctx} = st.size();
+  const c = S3.camera(st.theta, st.phi, st.dist, [0, 2, 0], W, H);
+  // ciel
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#e9c9b4"); g.addColorStop(0.45, "#f6dfc8"); g.addColorStop(1, "#f9efe3");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // soleil levant
+  const sx = W * 0.8, sy = H * 0.09, sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, H * 0.45);
+  sg.addColorStop(0, "rgba(255,214,150,.95)"); sg.addColorStop(0.12, "rgba(255,190,120,.6)"); sg.addColorStop(1, "rgba(255,190,120,0)");
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#fff3dc"; ctx.beginPath(); ctx.arc(sx, sy, Math.max(10, H * 0.035), 0, 7); ctx.fill();
+  // mer (au loin)
+  const sea = [[-160, -0.4, -30], [160, -0.4, -30], [160, -0.4, -170], [-160, -0.4, -170]].map((p) => S3.proj(c, p));
+  if (sea.every(Boolean)) { ctx.beginPath(); sea.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath();
+    const gs = ctx.createLinearGradient(0, sea[2].y, 0, sea[0].y); gs.addColorStop(0, "rgba(31,111,139,.12)"); gs.addColorStop(1, "rgba(31,111,139,.42)"); ctx.fillStyle = gs; ctx.fill(); }
+  // relief en fil de fer
+  ctx.lineWidth = 1;
+  for (let z = -30; z <= 30; z += 3) {
+    ctx.beginPath(); let first = true;
+    for (let x = -66; x <= 66; x += 3) { const p = S3.proj(c, [x, relief(x, z), z]); if (!p) { first = true; continue; } if (first) { ctx.moveTo(p.x, p.y); first = false; } else ctx.lineTo(p.x, p.y); }
+    ctx.strokeStyle = `rgba(92,110,58,${0.12 + 0.22 * Math.exp(-Math.pow(z / 16, 2))})`; ctx.stroke();
+  }
+  for (let x = -66; x <= 66; x += 6) {
+    ctx.beginPath(); let first = true;
+    for (let z = -30; z <= 30; z += 2) { const p = S3.proj(c, [x, relief(x, z), z]); if (!p) { first = true; continue; } if (first) { ctx.moveTo(p.x, p.y); first = false; } else ctx.lineTo(p.x, p.y); }
+    ctx.strokeStyle = "rgba(92,110,58,.12)"; ctx.stroke();
+  }
+  // éoliennes, de la plus lointaine à la plus proche
+  const items = [];
+  (st.rows || []).forEach((t, i) => {
+    if (!st.pos[i]) return;
+    const [x, z] = st.pos[i]; const y0 = relief(x, z); const base = [x, y0, z], top = [x, y0 + 7, z];
+    const pb = S3.proj(c, base), pt = S3.proj(c, top); if (!pb || !pt) return;
+    items.push({t, base, top, pb, pt, depth: pt.z, i});
+  });
+  items.sort((a, b) => b.depth - a.depth);
+  let hover = null, best = 26;
+  for (const it of items) {
+    const fog = Math.max(0.28, Math.min(1, 1 - (it.depth - 60) / 140));
+    const niv = window.SD.niveau(it.t.p_panne_180j), sel = it.t.id === st.sel;
+    // halo au sol
+    const ring = []; for (let k = 0; k <= 24; k++) { const a = k / 24 * Math.PI * 2; const p = S3.proj(c, [it.base[0] + 1.8 * Math.cos(a), it.base[1] + 0.05, it.base[2] + 1.8 * Math.sin(a)]); if (p) ring.push(p); }
+    ctx.save(); ctx.globalAlpha = fog; ctx.shadowColor = niv.c; ctx.shadowBlur = sel ? 22 : 12;
+    ctx.beginPath(); ring.forEach((p, k) => k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath();
+    ctx.fillStyle = niv.c + "55"; ctx.fill(); ctx.strokeStyle = niv.c; ctx.lineWidth = sel ? 2.8 : 1.8; ctx.stroke(); ctx.restore();
+    // faisceau sur l'éolienne choisie
+    if (sel) { const pz = S3.proj(c, S3.add(it.top, [0, 7, 0])); if (pz) { const gb = ctx.createLinearGradient(0, it.pb.y, 0, pz.y); gb.addColorStop(0, "rgba(217,87,43,.35)"); gb.addColorStop(1, "rgba(217,87,43,0)"); ctx.fillStyle = gb; const w = 0.9 * c.F / it.depth; ctx.fillRect(it.pb.x - w, pz.y, 2 * w, it.pb.y - pz.y); } }
+    // mât
+    ctx.globalAlpha = fog; ctx.lineCap = "round";
+    const lw = Math.max(1, 0.32 * c.F / it.pb.z);
+    ctx.strokeStyle = "#6b6f7a"; ctx.lineWidth = lw + 1.4; ctx.beginPath(); ctx.moveTo(it.pb.x, it.pb.y); ctx.lineTo(it.pt.x, it.pt.y); ctx.stroke();
+    ctx.strokeStyle = sel ? "#fff8ee" : "#ffffff"; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(it.pb.x, it.pb.y); ctx.lineTo(it.pt.x, it.pt.y); ctx.stroke();
+    // nacelle
+    const back = S3.proj(c, S3.add(it.top, S3.mul(YAW, -1.3))), hub = S3.add(it.top, S3.mul(YAW, 0.6)), ph = S3.proj(c, hub);
+    if (back && ph) { ctx.strokeStyle = "#5a5f6b"; ctx.lineWidth = Math.max(1.5, 0.55 * c.F / it.pt.z); ctx.beginPath(); ctx.moveTo(back.x, back.y); ctx.lineTo(ph.x, ph.y); ctx.stroke(); }
+    // pales
+    const a1 = [0, 1, 0], b1 = S3.norm(S3.cross(YAW, a1));
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = sel ? "#d9572b" : "#6b6f7a"; ctx.lineWidth = sel ? 1.2 : 0.7;
+    for (let k = 0; k < 3; k++) {
+      const al = st.spin * (0.7 + 0.06 * (it.i % 5)) + k * 2.0944 + it.i;
+      const dir = S3.add(S3.mul(b1, Math.cos(al)), S3.mul(a1, Math.sin(al))), perp = S3.add(S3.mul(b1, -Math.sin(al)), S3.mul(a1, Math.cos(al)));
+      const tipP = S3.proj(c, S3.add(hub, S3.mul(dir, 3.8))), r1 = S3.proj(c, S3.add(hub, S3.mul(perp, 0.22))), r2 = S3.proj(c, S3.add(hub, S3.mul(perp, -0.12)));
+      if (tipP && r1 && r2) { ctx.beginPath(); ctx.moveTo(r1.x, r1.y); ctx.lineTo(tipP.x, tipP.y); ctx.lineTo(r2.x, r2.y); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1;
+    // repérage pour le survol
+    if (st.mx !== null && ph) { const dd = Math.hypot(ph.x - st.mx, ph.y - st.my + 4); if (dd < best) { best = dd; hover = {id: it.t.id, t: it.t, x: ph.x, y: ph.y}; } }
+    if (sel && ph) { ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace"; ctx.fillStyle = "#b3401b"; ctx.textAlign = "center"; ctx.fillText(it.t.id, ph.x, ph.y - 4.4 * c.F / it.pt.z - 6); }
+  }
+  st.hover = hover;
+  st.cv.style.cursor = hover ? "pointer" : "grab";
+  const tip = st.tip;
+  if (hover) {
+    tip.replaceChildren();
+    const h = document.createElement("div"); h.className = "t"; h.textContent = `${hover.id} · ${hover.t.niveau}`; tip.appendChild(h);
+    for (const line of [`Âge du multiplicateur : ${window.SD.fmt.int(hover.t.age_multiplicateur_j)} j`, `Risque sous 180 j : ${window.SD.fmt.dec1(hover.t.p_panne_180j)} %`, `RUL médian : ${window.SD.fmt.int(hover.t.rul_median_j)} j`, "Clic : ouvrir la fiche"]) { const d = document.createElement("div"); d.textContent = line; tip.appendChild(d); }
+    tip.hidden = false; tip.style.left = Math.max(4, Math.min(hover.x + 14, W - 230)) + "px"; tip.style.top = Math.max(8, hover.y - 80) + "px";
+  } else tip.hidden = true;
+}
+
+/* ---------- surface de coût en 3D ---------- */
+dash.draw("surface3d", {
+  mount(el) {
+    el.replaceChildren();
+    const {cv, size} = S3.canvas(el, (W) => Math.max(340, Math.min(460, W * 0.62)));
+    const tip = document.createElement("div"); tip.className = "sd-tip"; tip.hidden = true; el.appendChild(tip);
+    const st = {theta: 0.75, phi: 0.5, dist: 62, rows: [], traj: [], r: 5, mx: null, my: null, minPhi: 0.05, maxPhi: 1.35, cv, tip, size};
+    st.redraw = () => surface(st);
+    S3.orbit(cv, st, st.redraw, null);
+    return st;
+  },
+  update(el, st) {
+    const d = dash.data("surface_cout"), t = dash.data("trajectoire_opt");
+    st.rows = d.status === "ok" ? d.data : []; st.traj = t.status === "ok" ? t.data : []; st.r = Number(dash.params().r) || 5;
+    surface(st);
+  }
+});
+
+function surface(st) {
+  const {W, H, ctx} = st.size();
+  ctx.clearRect(0, 0, W, H);
+  if (!st.rows.length) return;
+  const c = S3.camera(st.theta, st.phi, st.dist, [0, 4, 0], W, H);
+  const X = (x) => (x - 0.84) * 22, Z = (r) => (r - 11) * 1.25, Y = (v) => Math.min(1.6, v) * 9;
+  const grid = new Map(); for (const p of st.rows) grid.set(p.r + "|" + p.x.toFixed(2), p);
+  const xs = [...new Set(st.rows.map((p) => p.x))].sort((a, b) => a - b), rs = [...new Set(st.rows.map((p) => p.r))].sort((a, b) => a - b);
+  const quads = [];
+  for (let j = 0; j < rs.length - 1; j++) for (let i = 0; i < xs.length - 1; i++) {
+    const q = [[rs[j], xs[i]], [rs[j], xs[i + 1]], [rs[j + 1], xs[i + 1]], [rs[j + 1], xs[i]]].map(([r, x]) => grid.get(r + "|" + x.toFixed(2)));
+    if (q.some((p) => !p)) continue;
+    const pr = q.map((p) => S3.proj(c, [X(p.x), Y(p.c), Z(p.r)])); if (pr.some((p) => !p)) continue;
+    quads.push({pr, v: q.reduce((s, p) => s + p.c, 0) / 4, depth: pr.reduce((s, p) => s + p.z, 0) / 4});
+  }
+  quads.sort((a, b) => b.depth - a.depth);
+  for (const q of quads) {
+    ctx.beginPath(); q.pr.forEach((p, k) => k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath();
+    const col = window.SD.rampe(Math.max(0, Math.min(1, (q.v - 0.35) / 1.2)));
+    ctx.fillStyle = col; ctx.globalAlpha = 0.86; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = "rgba(255,250,242,.55)"; ctx.lineWidth = 0.6; ctx.stroke();
+  }
+  // axes
+  ctx.strokeStyle = "rgba(27,36,51,.45)"; ctx.fillStyle = "#5b6475"; ctx.font = "11px system-ui, sans-serif"; ctx.lineWidth = 1;
+  const axe = (a, b, label) => { const pa = S3.proj(c, a), pb = S3.proj(c, b); if (!pa || !pb) return; ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke(); ctx.textAlign = "center"; ctx.fillText(label, pb.x, pb.y - 6); };
+  axe([X(0.08), 0, Z(21)], [X(1.66), 0, Z(21)], "T / η →");
+  axe([X(1.62), 0, Z(2)], [X(1.62), 0, Z(21)], "Cc / Cp →");
+  axe([X(0.08), 0, Z(21)], [X(0.08), Y(1.6), Z(21)], "coût relatif");
+  for (const r of [2, 5, 10, 15, 20]) { const p = S3.proj(c, [X(1.7), 0, Z(r)]); if (p) { ctx.textAlign = "left"; ctx.fillText(String(r), p.x + 4, p.y); } }
+  for (const x of [0.2, 0.6, 1.0, 1.4]) { const p = S3.proj(c, [X(x), 0, Z(21.6)]); if (p) { ctx.textAlign = "center"; ctx.fillText(window.SD.fmt.dec1(x), p.x, p.y + 12); } }
+  // trajectoire de l'optimum
+  const tp = st.traj.map((t) => S3.proj(c, [X(t.x_opt), Y(t.c_opt) + 0.15, Z(t.r)])).filter(Boolean);
+  ctx.save(); ctx.shadowColor = "rgba(27,36,51,.4)"; ctx.shadowBlur = 6; ctx.strokeStyle = "#1b2433"; ctx.lineWidth = 2.4;
+  ctx.beginPath(); tp.forEach((p, k) => k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke(); ctx.restore();
+  const cur = st.traj.find((t) => t.r === st.r);
+  if (cur) { const p = S3.proj(c, [X(cur.x_opt), Y(cur.c_opt) + 0.15, Z(cur.r)]); if (p) { ctx.fillStyle = "#d9572b"; ctx.strokeStyle = "#fffaf2"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 7); ctx.fill(); ctx.stroke(); } }
+  // survol
+  let near = null, best = 16;
+  if (st.mx !== null) for (const p of st.rows) { const q = S3.proj(c, [X(p.x), Y(p.c), Z(p.r)]); if (!q) continue; const d = Math.hypot(q.x - st.mx, q.y - st.my); if (d < best) { best = d; near = {p, q}; } }
+  if (near) {
+    st.tip.replaceChildren();
+    for (const line of [`T / η = ${window.SD.fmt.dec2(near.p.x)} · Cc/Cp = ${near.p.r}`, `Coût : ${window.SD.fmt.dec2(near.p.c)} × le tout-correctif`]) { const d = document.createElement("div"); d.textContent = line; st.tip.appendChild(d); }
+    st.tip.hidden = false; st.tip.style.left = Math.max(4, Math.min(near.q.x + 12, W - 220)) + "px"; st.tip.style.top = Math.max(4, near.q.y - 48) + "px";
+  } else st.tip.hidden = true;
+}
+</script>
+<script>
+/* commandes de la scène 3D et du rapport de coûts */
+const p3d = () => window.P3D;
+const on = (sel, ev, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(ev, fn));
+on("#p3d-vent", "input", (e) => { if (p3d()) p3d().wind = Number(e.target.value); });
+on("#p3d-auto", "click", () => { if (p3d()) { p3d().auto = !p3d().auto; p3d().redraw(); } });
+on("#p3d-plus", "click", () => { if (p3d()) { p3d().dist = Math.max(40, p3d().dist - 12); p3d().redraw(); } });
+on("#p3d-moins", "click", () => { if (p3d()) { p3d().dist = Math.min(170, p3d().dist + 12); p3d().redraw(); } });
+on("#p3d-reset", "click", () => { const s = p3d(); if (s) { s.theta = -0.55; s.phi = 0.36; s.dist = 92; s.redraw(); } });
+document.querySelectorAll("#r-slider").forEach((el) => {
+  el.value = String(Number(dash.params().r) || 5);
+  el.addEventListener("input", () => dash.setParams({r: Number(el.value)}));
+});
+dash.onData(() => { document.querySelectorAll("#r-slider").forEach((el) => { if (document.activeElement !== el) el.value = String(Number(dash.params().r) || 5); }); });
+on(".sd-nav a", "click", (e) => dash.setLink(e.currentTarget.getAttribute("href").slice(1)));
+setTimeout(() => { const id = location.hash.slice(1); const t = id && document.getElementById(id); if (t) t.scrollIntoView(); }, 400);
+
+window.__start();
+</script>
+</body>
+</html>
